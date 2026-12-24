@@ -1,0 +1,3 @@
+[submodule "modules/vxtls/packages/scala/scala"]
+	path = modules/vxtls/packages/scala/scala
+	url = https://github.com/vxtls/scala-guix.git
