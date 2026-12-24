@@ -22,6 +22,10 @@ The earliest compiler stages have one narrow responsibility. They must produce t
 
 The first numbered patches change the bootstrap mechanism itself. `0001` introduces a self-hosted JDK 7 toolchain, rewrites the bootstrap build flow, cleans generated outputs, and changes a large set of compiler and tool sources. `0002` adjusts constructor access, class-file foundation types, type-checker accessibility, and bootstrap test expectations.
 
+The first compiler-source changes belong to the 1.1.0.x chain, not to the later 2.8 through 2.10 transitions. The chain is `1.0.0-b6 -> 1.1.0-b4 -> 1.1.0.5 -> 1.1.1.2 -> 1.1.1.3`. The `1.0.0-b6` recipe replaces the Pico Java compiler path with a self-hosting javac path. The `v1.1.1.3-bootstrap.patch` subject states the same transition explicitly by removing Pico and using the local Scala bootstrap compiler.
+
+Those 1.1.0.x source changes are needed because the previous bootstrap compiler is the compiler that must parse and compile the next source tree. The early compiler rejects some comma-separated local definitions, cannot reliably access a package-private Java helper, and needs explicit visibility and constructor handling. JDK 7 also rejects `HashMap.Entry` because that nested type is not public. The patches split declarations, add a public `SearchResult.java`, use `java.util.Map.Entry`, and keep runtime type classes public. These edits make the next compiler buildable. They are not general semantic fixes for later Scala releases.
+
 The following early patches make the old tool layout usable by the bootstrap compiler. They order library and tool builds, make tool sources use the already-built `scalac`, load bootstrap sources and libraries into the boot wrapper, and compile the old `scala4ant` tool with the correct compiler stage. Other patches split source constructs that the historical compiler or Java 7 compiler cannot parse safely, expose classes that later stages require, preserve runtime type classes, and guard optional tool moves.
 
 ### Scala 0.x through 2.7 bootstrap stages
