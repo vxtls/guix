@@ -1,0 +1,14 @@
+# Guix build outputs
+/result
+/result-*
+
+# Guix and development caches
+/.cache/
+/.direnv/
+
+# Editor and operating-system files
+*~
+.#*
+.DS_Store
+.idea/
+.vscode/
